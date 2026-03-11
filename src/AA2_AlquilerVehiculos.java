@@ -67,13 +67,21 @@ public class AA2_AlquilerVehiculos {
 
         switch (tipo) {
             case "1":
-                miFlota.addVehiculo(new Coche(matricula, marca, modelo, 5, 5));
+                System.out.println("Número de puertas: ");
+                int puertas = Integer.parseInt(teclado.nextLine());
+                System.out.println("Número de plazas: ");
+                int plazas = Integer.parseInt(teclado.nextLine());
+                miFlota.addVehiculo(new Coche(matricula, marca, modelo, puertas, plazas));
                 break;
             case "2":
-                miFlota.addVehiculo(new Moto(matricula, marca, modelo, 125));
+                System.out.println("Cilindrada (cc): ");
+                int cc = Integer.parseInt(teclado.nextLine());
+                miFlota.addVehiculo(new Moto(matricula, marca, modelo, cc));
                 break;
             case "3":
-                miFlota.addVehiculo(new Camion(matricula, marca, modelo, 3500));
+                System.out.println("Carga máxima (Kg): ");
+                int kg = Integer.parseInt(teclado.nextLine());
+                miFlota.addVehiculo(new Camion(matricula, marca, modelo, kg));
                 break;
         }
     }
