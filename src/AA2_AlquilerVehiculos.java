@@ -67,20 +67,16 @@ public class AA2_AlquilerVehiculos {
 
         switch (tipo) {
             case "1":
-                System.out.println("Número de puertas: ");
-                int puertas = Integer.parseInt(teclado.nextLine());
-                System.out.println("Número de plazas: ");
-                int plazas = Integer.parseInt(teclado.nextLine());
+                int puertas = leerEntero("Número de puertas: ");
+                int plazas = leerEntero("Número de plazas: ");
                 miFlota.addVehiculo(new Coche(matricula, marca, modelo, puertas, plazas));
                 break;
             case "2":
-                System.out.println("Cilindrada (cc): ");
-                int cc = Integer.parseInt(teclado.nextLine());
+                int cc = leerEntero("Cilindrada (cc): ");
                 miFlota.addVehiculo(new Moto(matricula, marca, modelo, cc));
                 break;
             case "3":
-                System.out.println("Carga máxima (Kg): ");
-                int kg = Integer.parseInt(teclado.nextLine());
+                int kg = leerEntero("Carga máxima (Kg): ");
                 miFlota.addVehiculo(new Camion(matricula, marca, modelo, kg));
                 break;
         }
@@ -96,6 +92,23 @@ public class AA2_AlquilerVehiculos {
         System.out.println("Introduce la matrícula del vehículo que quieres eliminar: ");
         String matricula = teclado.nextLine();
         miFlota.removeVehiculo(matricula);
+    }
+
+    int leerEntero(String mensaje) {
+        int numero = 0;
+        boolean esValido = false;
+
+        while (!esValido) {
+            try {
+                System.out.print(mensaje);
+                String entrada = teclado.nextLine();
+                numero = Integer.parseInt(entrada);
+                esValido = true;
+            } catch (NumberFormatException e) {
+                System.out.println("¡Error! Por favor, introduce un número entero válido (solo dígitos).");
+            }
+        }
+        return numero;
     }
 
     void ejemploAA1() {
