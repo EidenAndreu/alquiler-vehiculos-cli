@@ -14,6 +14,17 @@ public class AA2_AlquilerVehiculos {
     }
 
     void inicio() {
+
+        //Creación de la empresa madre, añadido de la flota a la empresa, creación de agencia y asignación de la flota
+        VehiculosRent miEmpresa = new VehiculosRent("B12345678", "eRenting");
+        miEmpresa.addFlota(miFlota);
+
+        Agencia miAgencia = new Agencia("Sede Catalunya", miFlota);
+        miEmpresa.addAgencia(miAgencia);
+
+        System.out.println("Empresa: " + miEmpresa.getNombre() + "\n");
+        System.out.println("Gestionando: " + miAgencia.getNombre());
+
         boolean salir = false;
         char opcio;
         do {
