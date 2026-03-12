@@ -54,7 +54,6 @@ public class AA2_AlquilerVehiculos {
     }
 
     void addVehiculoFlota() {
-        // TODO
         System.out.println("\n ¿Qué tipo de vehículo quieres añadir? \n 1. Coche \n 2. Moto \n 3. Camión \n : ");
         String tipo =teclado.nextLine();
 
@@ -83,12 +82,10 @@ public class AA2_AlquilerVehiculos {
     }
 
     void mostrarVehiculosFlota() {
-        // TODO
         miFlota.listVehiculos();
     }
 
     void quitarVehiculosFlota() {
-        // TODO
         System.out.println("Introduce la matrícula del vehículo que quieres eliminar: ");
         String matricula = teclado.nextLine();
         miFlota.removeVehiculo(matricula);
