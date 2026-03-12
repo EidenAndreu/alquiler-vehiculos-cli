@@ -26,7 +26,7 @@ public class AA2_AlquilerVehiculos {
         System.out.println("Gestionando: " + miAgencia.getNombre());
 
         boolean salir = false;
-        char opcio;
+        String opcio;
         do {
             System.out.println("");
             System.out.println("1. Añadir vehiculos en una flota");
@@ -36,32 +36,37 @@ public class AA2_AlquilerVehiculos {
             System.out.println("0. Salir de la aplicación");
             opcio = demanarOpcioMenu();
             switch (opcio) {
-                case '1':
+                case "1":
                     addVehiculoFlota();
                     break;
-                case '2':
+                case "2":
                     mostrarVehiculosFlota();
                     break;
-                case '3':
+                case "3":
                     quitarVehiculosFlota();
                     break;
-                case '4':
+                case "4":
                     ejemploAA1();
                     break;
-                case '0':
+                case "0":
                     salir = true;
+                    System.out.println("¡Hasta pronto!");
+                    break;
+                default:
+                    System.out.println("¡Error! '" + opcio + "' no es una opción válida. Vuelve a intentarlo: ");
+                    break;
             }
         } while (!salir);
     }
 
-    char demanarOpcioMenu() {
+    String demanarOpcioMenu() {
         String resp;
         System.out.print("Elige una opción (1,2,3,4 o 0): ");
-        resp = teclado.nextLine();
+        resp = teclado.nextLine().trim();
         if (resp.isEmpty()) {
-            resp = " ";
+            return "No has escrito nada";
         }
-        return resp.charAt(0);
+        return resp;
     }
 
     void addVehiculoFlota() {
