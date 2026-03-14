@@ -70,29 +70,32 @@ public class AA2_AlquilerVehiculos {
     }
 
     void addVehiculoFlota() {
-        System.out.println("\n ¿Qué tipo de vehículo quieres añadir? \n 1. Coche \n 2. Moto \n 3. Camión \n : ");
-        String tipo =teclado.nextLine();
 
-        System.out.println("Matricula: ");
+        int tipo = leerEnteroRango("\n¿Qué tipo de vehículo quieres añadir?\n1. Coche\n2. Moto\n3. Camión\n: ", 1, 3);
+
+        System.out.print("Matricula: ");
         String matricula = teclado.nextLine();
-        System.out.println("Marca: ");
+        System.out.print("Marca: ");
         String marca = teclado.nextLine();
-        System.out.println("Modelo: ");
+        System.out.print("Modelo: ");
         String modelo = teclado.nextLine();
 
         switch (tipo) {
-            case "1":
+            case 1:
                 int puertas = leerEntero("Número de puertas: ");
                 int plazas = leerEntero("Número de plazas: ");
                 miFlota.addVehiculo(new Coche(matricula, marca, modelo, puertas, plazas));
+                System.out.println("¡Coche añadido con éxito!");
                 break;
-            case "2":
+            case 2:
                 int cc = leerEntero("Cilindrada (cc): ");
                 miFlota.addVehiculo(new Moto(matricula, marca, modelo, cc));
+                System.out.println("¡Moto añadida con éxito!");
                 break;
-            case "3":
+            case 3:
                 int kg = leerEntero("Carga máxima (Kg): ");
                 miFlota.addVehiculo(new Camion(matricula, marca, modelo, kg));
+                System.out.println("¡Camión añadido con éxito!");
                 break;
         }
     }
@@ -121,6 +124,17 @@ public class AA2_AlquilerVehiculos {
                 System.out.println("¡Error! Por favor, introduce un número entero válido (solo dígitos).");
             }
         }
+        return numero;
+    }
+
+    int leerEnteroRango(String mensaje, int min, int max) {
+        int numero;
+        do {
+            numero = leerEntero(mensaje);
+            if (numero < min || numero > max) {
+                System.out.println("¡Error! La opción debe estar entre " + min + " y " + max + ".");
+            }
+        } while (numero < min || numero > max);
         return numero;
     }
 
